@@ -1,0 +1,7 @@
+使用inno setup 6.4.3 進行打包
+
+第1步：先把.net framework 4.8 打包
+
+第2步：打包路徑 D:\A_ichiaCode\IchiaNetworkMonitor\IchiaNetworkMonitor\bin\Release
+第3步：用戶安裝完成后，以管理員運行IchiaNetworkMonitor.exe程式
+

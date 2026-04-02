@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35931.197
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IchiaNetworkMonitor", "IchiaNetworkMonitor.csproj", "{14D66BFE-DE0F-48AC-B36B-D1F37D98ABDC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IchiaUpgradeServer", "..\IchiaUpgradeServer\IchiaUpgradeServer.csproj", "{281FFBD4-BF87-4FDE-AF24-74F9AE7AA64F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IchiaUpgradeManager", "..\IchiaUpgradeManager\IchiaUpgradeManager.csproj", "{DC657954-A1CE-4D30-B17F-1871AF5B5257}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{14D66BFE-DE0F-48AC-B36B-D1F37D98ABDC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{14D66BFE-DE0F-48AC-B36B-D1F37D98ABDC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{14D66BFE-DE0F-48AC-B36B-D1F37D98ABDC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{14D66BFE-DE0F-48AC-B36B-D1F37D98ABDC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{281FFBD4-BF87-4FDE-AF24-74F9AE7AA64F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{281FFBD4-BF87-4FDE-AF24-74F9AE7AA64F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{281FFBD4-BF87-4FDE-AF24-74F9AE7AA64F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{281FFBD4-BF87-4FDE-AF24-74F9AE7AA64F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DC657954-A1CE-4D30-B17F-1871AF5B5257}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC657954-A1CE-4D30-B17F-1871AF5B5257}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC657954-A1CE-4D30-B17F-1871AF5B5257}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC657954-A1CE-4D30-B17F-1871AF5B5257}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4418D73B-B47C-406E-96DA-26A2D37DE933}
+	EndGlobalSection
+EndGlobal

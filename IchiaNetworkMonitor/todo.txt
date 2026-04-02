@@ -1,0 +1,32 @@
+使用winform UI 框架 AntdUI
+
+功能點：1. 用户运行软件后，软件需要自动最小化到状态栏。
+2. 软件运行后需要修改本地的时间同步服务器并设定一小时同步一次。
+3. 软件运行后需要每小时和时间服务器进行一次时间校验以保证本地时间的准确性。
+4. 软件运行后每隔一分钟同时ping时间服务器5次，确认网络是否正常，如果网络正常，保留在状态栏上的图标显示为绿色，同时鼠标放置上面显示网络正常，如果网络不通，则显示红色，鼠标放置上面显示网络异常。
+5. 软件最小化之后，不可以退出。
+
+補充說明：修復註冊表腳本如下：
+@echo off
+
+reg add "HKLM\SYSTEM\CurrentControlSet\Services\W32Time\Parameters" /v NtpServer /t REG_SZ /d "192.168.120.249,0x9" /f
+
+
+reg add "HKLM\SYSTEM\CurrentControlSet\Services\W32Time\TimeProviders\NtpClient" /v SpecialPollInterval /t REG_DWORD /d 3600 /f
+
+
+reg add "HKLM\SYSTEM\CurrentControlSet\Services\W32Time\Config" /v AnnounceFlags /t REG_DWORD /d 5 /f
+
+
+net stop w32time
+net start w32time
+
+
+w32tm /resync
+
+echo success
+pause
+
+
+項目要加上配置文件
+項目要加上分層
