@@ -32,9 +32,7 @@ Name: "chinesetraditional"; MessagesFile: "compiler:Languages\ChineseTraditional
 ; 預設不勾選：加上 Flags: unchecked
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
-; 預設要勾選：什麼 Flags 都不要加（因為預設就是勾選）
-Name: "autostart"; Description: "開機時自動啟動 {#MyAppName}"; GroupDescription: "開機選項："
-
+; 由於設定為強制啟動，因此移除了 autostart 的任務選項，不讓用戶在此處勾選取消
  
 [Files]
 ; 第三步：打包 .NET Framework 4.8 離線安裝包 (請確保檔名與下方 Source 完全一致)
@@ -55,9 +53,11 @@ Filename: "{tmp}\NDP48-x86-x64-AllOS-ENU.exe"; Parameters: "/passive /norestart 
 
 ; 第二階段：使用 schtasks 建立開機自啟動工作排程任務（支援管理員權限，UAC 不彈窗）
 ; 使用 \""{app}\{#MyAppExeName}\"" 來處理路徑中的空格，並將任務名稱簡化以避免編碼問題
-Filename: "schtasks.exe"; Parameters: "/Create /F /TN ""IchiaNetworkMonitorAutoStart"" /TR ""\""{app}\{#MyAppExeName}\"""" /SC ONLOGON /RL HIGHEST /DELAY 0000:10"; Flags: runhidden waituntilterminated; StatusMsg: "正在建立開機自啟動排程任務..."; Tasks: autostart
+Filename: "schtasks.exe"; Parameters: "/Create /F /TN ""IchiaNetworkMonitorAutoStart"" /TR ""\""{app}\{#MyAppExeName}\"""" /SC ONLOGON /RL HIGHEST /DELAY 0000:10"; Flags: runhidden waituntilterminated; StatusMsg: "正在建立開機自啟動排程任務..."
 
- 
+; 建立每小時自動執行的排程任務
+Filename: "schtasks.exe"; Parameters: "/Create /F /TN ""IchiaNetworkMonitorHourly"" /TR ""\""{app}\{#MyAppExeName}\"""" /SC HOURLY /MO 1 /RL HIGHEST"; Flags: runhidden waituntilterminated; StatusMsg: "正在建立每小時執行排程任務..."
+
     
 ; 第三階段：啟動主程序
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent runascurrentuser
@@ -66,7 +66,8 @@ Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChang
 
 [UninstallRun]
 ; 解除安裝時刪除工作排程任務（若使用者當初有勾選才會存在，/F 靜默忽略不存在的任務）
-Filename: "schtasks.exe"; Parameters: "/Delete /F /TN ""IchiaNetworkMonitorAutoStart"""; Flags: runhidden; RunOnceId: "DeleteScheduledTask"
+Filename: "schtasks.exe"; Parameters: "/Delete /F /TN ""IchiaNetworkMonitorAutoStart"""; Flags: runhidden; RunOnceId: "DeleteScheduledTaskAutoStart"
+Filename: "schtasks.exe"; Parameters: "/Delete /F /TN ""IchiaNetworkMonitorHourly"""; Flags: runhidden; RunOnceId: "DeleteScheduledTaskHourly"
 
 [Code]
 // 函數：檢查 .NET Framework 4.8 是否已安裝

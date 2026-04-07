@@ -29,6 +29,9 @@ namespace IchiaNetworkMonitor
         [STAThread]
         static void Main()
         {
+            // 將當前工作目錄設置為應用程式所在目錄，避免通過排程啟動時因缺少 WorkingDirectory 導致讀不到配置而崩潰 (0xE0434352)
+            Environment.CurrentDirectory = AppDomain.CurrentDomain.BaseDirectory;
+
             WindowsIdentity identity = WindowsIdentity.GetCurrent();
             WindowsPrincipal principal = new WindowsPrincipal(identity);
             if (!principal.IsInRole(WindowsBuiltInRole.Administrator))

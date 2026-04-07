@@ -338,7 +338,6 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="1774929446130_16x16.ico" />
     <EmbeddedResource Include="img\green2.bmp">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
