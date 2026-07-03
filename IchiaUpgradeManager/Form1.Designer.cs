@@ -36,7 +36,7 @@ namespace IchiaUpgradeManager
             // 
             this.progressBar1.Location = new System.Drawing.Point(12, 45);
             this.progressBar1.Name = "progressBar1";
-            this.progressBar1.Size = new System.Drawing.Size(437, 23);
+            this.progressBar1.Size = new System.Drawing.Size(596, 23);
             this.progressBar1.TabIndex = 0;
             // 
             // lblStatus
@@ -46,13 +46,13 @@ namespace IchiaUpgradeManager
             this.lblStatus.Name = "lblStatus";
             this.lblStatus.Size = new System.Drawing.Size(101, 12);
             this.lblStatus.TabIndex = 1;
-            this.lblStatus.Text = "正在準備更新...";
+            this.lblStatus.Text = "正在準備更新... / Preparing update...";
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(461, 91);
+            this.ClientSize = new System.Drawing.Size(620, 91);
             this.Controls.Add(this.lblStatus);
             this.Controls.Add(this.progressBar1);
             this.ControlBox = false; // 禁用控制按鈕 (關閉、最小化、最大化)
@@ -61,7 +61,7 @@ namespace IchiaUpgradeManager
             this.MinimizeBox = false;
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Ichia 系統更新";
+            this.Text = "Ichia 系統更新 / System Update";
             this.TopMost = true; // 已經加了 topMost 屬性 (或者之前在 constructor 裡寫的)
             this.ResumeLayout(false);
             this.PerformLayout();

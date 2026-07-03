@@ -24,7 +24,7 @@ namespace IchiaUpgradeManager
             _mutex = new Mutex(true, "IchiaUpgradeManager_SingleInstance_Mutex", out bool isNewInstance);
             if (!isNewInstance)
             {
-                MessageBox.Show("升級程序已在運行中。", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("升級程序已在運行中。\nThe upgrade program is already running.", "提示 / Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
@@ -33,7 +33,7 @@ namespace IchiaUpgradeManager
                 // 2. 基礎參數檢查
                 if (args.Length == 0)
                 {
-                    MessageBox.Show("缺少下載 URL 參數。請從主程式啟動升級程序。", "Ichia 升級管理器", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("缺少下載 URL 參數。請從主程式啟動升級程序。\nMissing download URL argument. Please launch the upgrade program from the main application.", "Ichia 升級管理器 / Upgrade Manager", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
@@ -47,7 +47,7 @@ namespace IchiaUpgradeManager
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show($"無法啟動管理員權限，請嘗試手動以「管理員身分」執行此程式。\n錯誤: {ex.Message}", "權限請求失敗", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show($"無法啟動管理員權限，請嘗試手動以「管理員身分」執行此程式。\nCannot elevate to administrator. Please try running this program manually as Administrator.\n錯誤 / Error: {ex.Message}", "權限請求失敗 / Elevation Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
                 }
@@ -59,7 +59,7 @@ namespace IchiaUpgradeManager
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"程式啟動時發生錯誤: {ex.Message}", "錯誤", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"程式啟動時發生錯誤 / Error while starting: {ex.Message}", "錯誤 / Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {

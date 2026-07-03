@@ -10,6 +10,11 @@ namespace IchiaNetworkMonitor.Common
         private static readonly string ConfigPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "config.json");
         public static ConfigModel Config { get; private set; }
 
+        /// <summary>
+        /// 配置文件完整路径 / Full path of config.json
+        /// </summary>
+        public static string ConfigFilePath => ConfigPath;
+
         static ConfigHelper()
         {
             Load();

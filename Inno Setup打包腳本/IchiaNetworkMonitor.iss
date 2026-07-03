@@ -2,7 +2,7 @@
 ; SEE THE DOCUMENTATION FOR DETAILS ON CREATING INNO SETUP SCRIPT FILES!
 
 #define MyAppName "IchiaNetworkMonitor"
-#define MyAppVersion "1.0.0.5"
+#define MyAppVersion "1.0.0.6"
 #define MyAppPublisher "Ichia"
 #define MyAppExeName "IchiaNetworkMonitor.exe"
 #define MySourcePath "D:\A_ichiaCode\IchiaNetworkMonitor\IchiaNetworkMonitor\bin\Release"
@@ -24,9 +24,70 @@ OutputBaseFilename=IchiaNetworkMonitor_Setup_V{#MyAppVersion}
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
+; 只用單一語言，安裝時不彈出語言選擇框 / Single language, no language selection dialog
+ShowLanguageDialog=no
 
 [Languages]
-Name: "chinesetraditional"; MessagesFile: "compiler:Languages\ChineseTraditional.isl"
+; 單一語言，以繁體中文為基底，其餘文字在 [Messages] 覆寫為中英並排
+; Single language based on Traditional Chinese; visible text overridden bilingually in [Messages]
+Name: "default"; MessagesFile: "compiler:Languages\ChineseTraditional.isl"
+
+[Messages]
+; 介面文字改為中英並排，安裝時不需選擇語言 / Bilingual wizard text, no language dialog
+SetupAppTitle=安裝 / Setup
+SetupWindowTitle=%1 安裝 / Setup
+; 按鈕 / Buttons
+ButtonBack=‹ 上一步/Back
+ButtonNext=下一步/Next ›
+ButtonInstall=安裝/Install
+ButtonCancel=取消/Cancel
+ButtonFinish=完成/Finish
+ButtonBrowse=瀏覽/Browse
+ButtonWizardBrowse=瀏覽/Browse
+ButtonYes=是/Yes
+ButtonNo=否/No
+ButtonOK=確定/OK
+; 歡迎頁 / Welcome
+WelcomeLabel1=歡迎使用 [name] 安裝精靈 / Welcome to the [name] Setup Wizard
+WelcomeLabel2=將在您的電腦上安裝 [name/ver]。%n%n建議您先關閉其他應用程式再繼續。%n%nThis will install [name/ver] on your computer. It is recommended that you close all other applications before continuing.
+ClickNext=按「下一步」繼續，或按「取消」結束安裝。 / Click Next to continue, or Cancel to exit Setup.
+; 選擇安裝位置 / Select destination
+WizardSelectDir=選擇安裝位置 / Select Destination Location
+SelectDirDesc=[name] 應安裝在哪裡？ / Where should [name] be installed?
+SelectDirLabel3=安裝程式將把 [name] 安裝到下列資料夾。 / Setup will install [name] into the following folder.
+SelectDirBrowseLabel=按「下一步」繼續。如要選擇其他資料夾，請按「瀏覽」。 / To continue, click Next. To select a different folder, click Browse.
+DiskSpaceGBLabel=至少需要 [gb] GB 可用磁碟空間。 / At least [gb] GB of free disk space is required.
+DiskSpaceMBLabel=至少需要 [mb] MB 可用磁碟空間。 / At least [mb] MB of free disk space is required.
+; 附加工作 / Additional tasks
+WizardSelectTasks=選擇附加工作 / Select Additional Tasks
+SelectTasksDesc=要執行哪些附加工作？ / Which additional tasks should be performed?
+SelectTasksLabel2=請選擇安裝 [name] 時要執行的附加工作，然後按「下一步」。 / Select the additional tasks you would like Setup to perform, then click Next.
+; 準備安裝 / Ready
+WizardReady=準備安裝 / Ready to Install
+ReadyLabel1=安裝程式已準備好開始安裝 [name]。 / Setup is now ready to begin installing [name] on your computer.
+ReadyLabel2a=按「安裝」繼續安裝，或按「上一步」檢視或變更設定。 / Click Install to continue, or Back to review or change settings.
+ReadyLabel2b=按「安裝」繼續安裝。 / Click Install to continue with the installation.
+; 準備中 / Preparing
+WizardPreparing=正在準備安裝 / Preparing to Install
+PreparingDesc=安裝程式正在準備安裝 [name]。 / Setup is preparing to install [name] on your computer.
+; 安裝中 / Installing
+WizardInstalling=正在安裝 / Installing
+InstallingLabel=請稍候，安裝程式正在安裝 [name]。 / Please wait while Setup installs [name] on your computer.
+; 完成頁 / Finished
+FinishedHeadingLabel=完成 [name] 安裝精靈 / Completing the [name] Setup Wizard
+FinishedLabelNoIcons=安裝程式已完成 [name] 的安裝。 / Setup has finished installing [name] on your computer.
+FinishedLabel=安裝程式已完成 [name] 的安裝。 / Setup has finished installing [name] on your computer.
+ClickFinish=按「完成」結束安裝。 / Click Finish to exit Setup.
+
+[CustomMessages]
+; 內建自訂訊息（中英並排）/ Built-in custom messages (bilingual)
+CreateDesktopIcon=建立桌面圖示 / Create a desktop icon
+AdditionalIcons=附加圖示 / Additional icons:
+LaunchProgram=執行 / Launch %1
+; 安裝狀態提示（中英並排）/ Install status messages (bilingual)
+InstallingDotNet=正在安裝 .NET Framework 4.8，請稍候幾分鐘... / Installing .NET Framework 4.8, please wait a few minutes...
+CreatingAutoStartTask=正在建立開機自啟動排程任務... / Creating startup scheduled task...
+CreatingHourlyTask=正在建立每小時執行排程任務... / Creating hourly scheduled task...
 
 [Tasks]
 ; 預設不勾選：加上 Flags: unchecked
@@ -49,14 +110,14 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 
 [Run]
 ; 第一階段：靜默安裝 .NET Framework 4.8 (如果未檢測到)
-Filename: "{tmp}\NDP48-x86-x64-AllOS-ENU.exe"; Parameters: "/passive /norestart /showrmui /ChainingPackage ""{#MyAppName}"""; StatusMsg: "正在安裝 .NET Framework 4.8，這可能需要幾分鐘時間..."; Check: NetFramework48NotInstalled
+Filename: "{tmp}\NDP48-x86-x64-AllOS-ENU.exe"; Parameters: "/passive /norestart /showrmui /ChainingPackage ""{#MyAppName}"""; StatusMsg: "{cm:InstallingDotNet}"; Check: NetFramework48NotInstalled
 
 ; 第二階段：使用 schtasks 建立開機自啟動工作排程任務（支援管理員權限，UAC 不彈窗）
 ; 使用 \""{app}\{#MyAppExeName}\"" 來處理路徑中的空格，並將任務名稱簡化以避免編碼問題
-Filename: "schtasks.exe"; Parameters: "/Create /F /TN ""IchiaNetworkMonitorAutoStart"" /TR ""\""{app}\{#MyAppExeName}\"""" /SC ONLOGON /RL HIGHEST /DELAY 0000:10"; Flags: runhidden waituntilterminated; StatusMsg: "正在建立開機自啟動排程任務..."
+Filename: "schtasks.exe"; Parameters: "/Create /F /TN ""IchiaNetworkMonitorAutoStart"" /TR ""\""{app}\{#MyAppExeName}\"""" /SC ONLOGON /RL HIGHEST /DELAY 0000:10"; Flags: runhidden waituntilterminated; StatusMsg: "{cm:CreatingAutoStartTask}"
 
 ; 建立每小時自動執行的排程任務
-Filename: "schtasks.exe"; Parameters: "/Create /F /TN ""IchiaNetworkMonitorHourly"" /TR ""\""{app}\{#MyAppExeName}\"""" /SC HOURLY /MO 1 /RL HIGHEST"; Flags: runhidden waituntilterminated; StatusMsg: "正在建立每小時執行排程任務..."
+Filename: "schtasks.exe"; Parameters: "/Create /F /TN ""IchiaNetworkMonitorHourly"" /TR ""\""{app}\{#MyAppExeName}\"""" /SC HOURLY /MO 1 /RL HIGHEST"; Flags: runhidden waituntilterminated; StatusMsg: "{cm:CreatingHourlyTask}"
 
     
 ; 第三階段：啟動主程序
@@ -70,6 +131,31 @@ Filename: "schtasks.exe"; Parameters: "/Delete /F /TN ""IchiaNetworkMonitorAutoS
 Filename: "schtasks.exe"; Parameters: "/Delete /F /TN ""IchiaNetworkMonitorHourly"""; Flags: runhidden; RunOnceId: "DeleteScheduledTaskHourly"
 
 [Code]
+// 加寬底部導航按鈕，避免中英並排文字被截斷
+// Widen the bottom navigation buttons so bilingual captions are not truncated
+procedure InitializeWizard;
+var
+  NewW, Pad: Integer;
+begin
+  NewW := ScaleX(95);
+  Pad := ScaleX(8);
+
+  // Cancel：保持右邊緣不變，往左加寬 / keep right edge, grow leftward
+  WizardForm.CancelButton.SetBounds(
+    WizardForm.CancelButton.Left + WizardForm.CancelButton.Width - NewW,
+    WizardForm.CancelButton.Top, NewW, WizardForm.CancelButton.Height);
+
+  // Next：緊靠 Cancel 左側 / just left of Cancel
+  WizardForm.NextButton.SetBounds(
+    WizardForm.CancelButton.Left - NewW - Pad,
+    WizardForm.NextButton.Top, NewW, WizardForm.NextButton.Height);
+
+  // Back：緊靠 Next 左側 / just left of Next
+  WizardForm.BackButton.SetBounds(
+    WizardForm.NextButton.Left - NewW,
+    WizardForm.BackButton.Top, NewW, WizardForm.BackButton.Height);
+end;
+
 // 函數：檢查 .NET Framework 4.8 是否已安裝
 function NetFramework48NotInstalled: Boolean;
 var

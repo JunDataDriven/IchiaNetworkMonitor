@@ -30,6 +30,7 @@ namespace IchiaNetworkMonitor
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.label_status = new System.Windows.Forms.Label();
             this.panel_info = new System.Windows.Forms.TableLayoutPanel();
             this.label_ip_title = new System.Windows.Forms.Label();
@@ -41,6 +42,8 @@ namespace IchiaNetworkMonitor
             this.label_time_title = new System.Windows.Forms.Label();
             this.label_time_value = new System.Windows.Forms.Label();
             this.label_version = new System.Windows.Forms.Label();
+            this.btnSettings = new System.Windows.Forms.Button();
+            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.panel_info.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -52,7 +55,7 @@ namespace IchiaNetworkMonitor
             this.label_status.Name = "label_status";
             this.label_status.Size = new System.Drawing.Size(464, 38);
             this.label_status.TabIndex = 0;
-            this.label_status.Text = "Ichia 网络状态監控工具";
+            this.label_status.Text = "Ichia 网络状态监控工具 / Network Monitor";
             this.label_status.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // panel_info
@@ -86,7 +89,7 @@ namespace IchiaNetworkMonitor
             this.label_ip_title.Name = "label_ip_title";
             this.label_ip_title.Size = new System.Drawing.Size(179, 48);
             this.label_ip_title.TabIndex = 0;
-            this.label_ip_title.Text = "本机 IP 地址：";
+            this.label_ip_title.Text = "本机 IP 地址 / IP Address：";
             this.label_ip_title.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // label_ip_value
@@ -106,7 +109,7 @@ namespace IchiaNetworkMonitor
             this.label_name_title.Name = "label_name_title";
             this.label_name_title.Size = new System.Drawing.Size(179, 48);
             this.label_name_title.TabIndex = 2;
-            this.label_name_title.Text = "本机名称：";
+            this.label_name_title.Text = "本机名称 / Host Name：";
             this.label_name_title.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // label_name_value
@@ -126,7 +129,7 @@ namespace IchiaNetworkMonitor
             this.label_ntp_title.Name = "label_ntp_title";
             this.label_ntp_title.Size = new System.Drawing.Size(179, 48);
             this.label_ntp_title.TabIndex = 4;
-            this.label_ntp_title.Text = "时间服务器配置：";
+            this.label_ntp_title.Text = "时间服务器配置 / NTP Config：";
             this.label_ntp_title.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // label_ntp_value
@@ -136,7 +139,7 @@ namespace IchiaNetworkMonitor
             this.label_ntp_value.Name = "label_ntp_value";
             this.label_ntp_value.Size = new System.Drawing.Size(273, 48);
             this.label_ntp_value.TabIndex = 5;
-            this.label_ntp_value.Text = "检查中...";
+            this.label_ntp_value.Text = "检查中... / Checking...";
             this.label_ntp_value.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label_time_title
@@ -146,7 +149,7 @@ namespace IchiaNetworkMonitor
             this.label_time_title.Name = "label_time_title";
             this.label_time_title.Size = new System.Drawing.Size(179, 49);
             this.label_time_title.TabIndex = 6;
-            this.label_time_title.Text = "同步伺服器：";
+            this.label_time_title.Text = "同步伺服器 / Time Server：";
             this.label_time_title.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // label_time_value
@@ -168,17 +171,34 @@ namespace IchiaNetworkMonitor
             this.label_version.Name = "label_version";
             this.label_version.Size = new System.Drawing.Size(464, 30);
             this.label_version.TabIndex = 2;
-            this.label_version.Text = "版本：V1.0.0.0";
+            this.label_version.Text = "版本 / Version：V1.0.0.0";
             this.label_version.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
+            //
+            // btnSettings
+            //
+            this.btnSettings.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSettings.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSettings.FlatAppearance.BorderSize = 0;
+            this.btnSettings.Font = new System.Drawing.Font("Segoe UI Symbol", 14F);
+            this.btnSettings.ForeColor = System.Drawing.Color.Gray;
+            this.btnSettings.Location = new System.Drawing.Point(12, 243);
+            this.btnSettings.Name = "btnSettings";
+            this.btnSettings.Size = new System.Drawing.Size(30, 28);
+            this.btnSettings.TabStop = false;
+            this.btnSettings.Text = "⚙";
+            this.btnSettings.UseVisualStyleBackColor = true;
+            this.btnSettings.Click += new System.EventHandler(this.btnSettings_Click);
+            //
             // Form1
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(484, 281);
+            this.Controls.Add(this.btnSettings);
             this.Controls.Add(this.panel_info);
             this.Controls.Add(this.label_status);
             this.Controls.Add(this.label_version);
+            this.toolTip1.SetToolTip(this.btnSettings, "查看/设置配置 / View & Edit Config");
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
             this.MaximumSize = new System.Drawing.Size(500, 320);
@@ -187,7 +207,7 @@ namespace IchiaNetworkMonitor
             this.Name = "Form1";
             this.Padding = new System.Windows.Forms.Padding(10);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Ichia 网络状态監控工具";
+            this.Text = "Ichia 网络状态监控工具 / Network Monitor";
             this.panel_info.ResumeLayout(false);
             this.ResumeLayout(false);
 
@@ -204,6 +224,8 @@ namespace IchiaNetworkMonitor
         private Label label_time_title;
         private Label label_time_value;
         private Label label_version;
+        private System.Windows.Forms.Button btnSettings;
+        private System.Windows.Forms.ToolTip toolTip1;
 
         #endregion
     }

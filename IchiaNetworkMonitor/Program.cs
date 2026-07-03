@@ -22,7 +22,7 @@ namespace IchiaNetworkMonitor
         public static extern bool PostMessage(IntPtr hwnd, int msg, IntPtr wparam, IntPtr lparam);
 
         /// <summary>
-        /// 应用程序的主入口点。
+        ///////// 应用程序的主入口点。
         /// </summary>
         static System.Threading.Mutex mutex = new System.Threading.Mutex(true, "IchiaNetworkMonitorUniqueMutex");
 
@@ -48,7 +48,7 @@ namespace IchiaNetworkMonitor
                 catch (Exception ex)
                 {
                     LogHelper.Error("無法獲取系統管理員權限", ex);
-                    MessageBox.Show("此應用程式需要系統管理員權限才能執行。", "權限不足", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("此應用程式需要系統管理員權限才能執行。\r\nThis application requires administrator privileges to run.", "權限不足 / Insufficient Privileges", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
                 return;
             }

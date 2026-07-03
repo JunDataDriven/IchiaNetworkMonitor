@@ -41,7 +41,7 @@ namespace IchiaUpgradeManager
             {
                 LogHelper.Info($"升級錯誤: {ex.Message}");
                 LogHelper.Info($"堆疊跟蹤: {ex.StackTrace}");
-                MessageBox.Show($"升級過程中發生錯誤: {ex.Message}\n\n更新已中止，程式即將關閉。", "升級失敗", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"升級過程中發生錯誤 / Error during upgrade: {ex.Message}\n\n更新已中止，程式即將關閉。\nUpdate aborted, the program will now close.", "升級失敗 / Upgrade Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 // 用戶要求：如果失敗了，就關閉程式
             }
             finally
@@ -66,14 +66,14 @@ namespace IchiaUpgradeManager
             LogHelper.Info($"工作目錄: {_appDir}");
 
             // 1. 確保主程式已關閉 (使用 await 確保非阻塞等待)
-            UpdateStatus("正在關閉主程式...", 10);
+            UpdateStatus("正在關閉主程式... / Closing main program...", 10);
             LogHelper.Info("正在檢查並等待主程式關閉...");
 
             // 注意：必須 await 異步方法，否則 UI 會在等待時卡住或邏輯跳掉
             if (!await EnsureProcessClosedAsync(_mainProcessName, 10))
             {
                 LogHelper.Info("無法自動關閉主程式，提示用戶。");
-                var result = MessageBox.Show("無法自動關閉 IchiaNetworkMonitor。請先手動關閉程式後，再點擊「重試」繼續更新。", "等待程序退出", MessageBoxButtons.RetryCancel, MessageBoxIcon.Information);
+                var result = MessageBox.Show("無法自動關閉 IchiaNetworkMonitor。請先手動關閉程式後，再點擊「重試」繼續更新。\nCannot close IchiaNetworkMonitor automatically. Please close it manually, then click Retry to continue.", "等待程序退出 / Waiting for Exit", MessageBoxButtons.RetryCancel, MessageBoxIcon.Information);
 
                 if (result == DialogResult.Cancel || !await EnsureProcessClosedAsync(_mainProcessName, 5))
                 {
@@ -85,7 +85,7 @@ namespace IchiaUpgradeManager
             await Task.Delay(1000); // 這裡使用 Task.Delay 是正確的，它不會阻塞 UI
 
             // 2. 下載更新包
-            UpdateStatus("正在從伺服器下載更新...", 20);
+            UpdateStatus("正在從伺服器下載更新... / Downloading update from server...", 20);
             string timestamp = DateTime.Now.ToString("yyyyMMddHHmmss");
             string tempDir = Path.Combine(_appDir, "Temp", timestamp);
             if (!Directory.Exists(tempDir)) Directory.CreateDirectory(tempDir);
@@ -99,14 +99,14 @@ namespace IchiaUpgradeManager
             await Task.Delay(500);
 
             // 3. 解壓更新包 (使用 Task.Run 徹底將同步的解壓邏輯移到後台)
-            UpdateStatus("正在套用更新文件...", 70);
+            UpdateStatus("正在套用更新文件... / Applying update files...", 70);
             LogHelper.Info("開始解壓並覆蓋文件...");
 
             // 將消耗 CPU 和大量磁碟 IO 的 UpdateFiles 封裝在 Task.Run 中
             await Task.Run(() => UpdateFiles(tempZipPath, _appDir));
 
             LogHelper.Info("文件更新完畢。");
-            UpdateStatus("套用完成...", 90);
+            UpdateStatus("套用完成... / Applied...", 90);
 
             // 4. 清理並啟動
             try
@@ -120,7 +120,7 @@ namespace IchiaUpgradeManager
             }
             catch (Exception ex) { LogHelper.Info($"清理臨時目錄失敗: {ex.Message}"); }
 
-            UpdateStatus("升級完成，正在重啟主程式...", 100);
+            UpdateStatus("升級完成，正在重啟主程式... / Upgrade complete, restarting...", 100);
             LogHelper.Info("準備重啟主程式...");
             await Task.Delay(1000);
 
@@ -155,7 +155,7 @@ namespace IchiaUpgradeManager
                                 if (totalBytes.HasValue && totalBytes.Value > 0)
                                 {
                                     int progress = (int)((double)totalRead / totalBytes.Value * 50) + 20; // 20%-70% 為下載進度
-                                    UpdateStatus($"正在下載... {progress - 20}%", progress);
+                                    UpdateStatus($"正在下載 / Downloading... {progress - 20}%", progress);
                                 }
                             }
                         }

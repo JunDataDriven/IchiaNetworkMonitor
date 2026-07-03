@@ -89,6 +89,50 @@ namespace IchiaNetworkMonitor.BLL
             }
         }
 
+        /// <summary>
+        /// 按当前配置重新排程所有任务，使间隔类设置无需重启即时生效。
+        /// Reschedule all jobs with the current config so interval changes take effect without a restart.
+        /// </summary>
+        public static async Task ApplyConfigChanges()
+        {
+            if (_scheduler == null)
+            {
+                return;
+            }
+
+            try
+            {
+                await RescheduleTrigger("networkCheckTrigger", "group1", ConfigHelper.Config.PingCheckInterval);
+                await RescheduleTrigger("registryRepairTrigger", "group1", ConfigHelper.Config.SpecialPollInterval);
+                await RescheduleTrigger("systemInfoTrigger", "group1", ConfigHelper.Config.SystemInfoCheckInterval);
+                await RescheduleTrigger("checkVersionTrigger", "group1", ConfigHelper.Config.VersionCheckInterval);
+                LogHelper.Info("[Config] 已按新配置重新排程所有任务，设置即时生效。");
+            }
+            catch (Exception ex)
+            {
+                LogHelper.Error("按新配置重新排程任务失败", ex);
+            }
+        }
+
+        private static async Task RescheduleTrigger(string name, string group, int intervalSeconds)
+        {
+            if (intervalSeconds <= 0)
+            {
+                return;
+            }
+
+            var triggerKey = new TriggerKey(name, group);
+            ITrigger newTrigger = TriggerBuilder.Create()
+                .WithIdentity(name, group)
+                .StartNow()
+                .WithSimpleSchedule(x => x
+                    .WithIntervalInSeconds(intervalSeconds)
+                    .RepeatForever())
+                .Build();
+
+            await _scheduler.RescheduleJob(triggerKey, newTrigger);
+        }
+
         public static async Task Shutdown()
         {
             if (_scheduler != null)

@@ -25,7 +25,7 @@ namespace IchiaNetworkMonitor
             this.TopMost = true; // 設置為最頂層窗口
             this.Icon = new Icon("img/app.ico"); // 这里指定图标文件的路径
 
-            this.label_version.Text = $"版本：V{Application.ProductVersion}";
+            this.label_version.Text = $"版本 / Version：V{Application.ProductVersion}";
             InitializeTray();
             // Startup Quartz Jobs
             NetworkStatusManager.StatusChanged += UpdateNetworkStatusUI;
@@ -78,27 +78,18 @@ namespace IchiaNetworkMonitor
 
 
             _trayMenu = new ContextMenuStrip();
-            _trayMenu.Items.Add("显示主界面", null, (s, e) => { this.ShowInTaskbar = true; this.Show(); this.WindowState = FormWindowState.Normal; });
+            _trayMenu.Items.Add("显示主界面 / Show", null, (s, e) => { this.ShowInTaskbar = true; this.Show(); this.WindowState = FormWindowState.Normal; });
             _trayMenu.Items.Add(new ToolStripSeparator());
 
             _notifyIcon = new NotifyIcon(this.components)
             {
                 Icon = CreateColorIcon(NetworkStatus.Unknown),
                 Visible = true,
-                Text = "Ichia 网络状态监控 - 检查中...",
+                Text = "Ichia 网络状态监控 / Network Monitor - 检查中... / Checking...",
                 ContextMenuStrip = _trayMenu
             };
 
-            _notifyIcon.DoubleClick += (s, e) => ShowMainForm();
 
-            _notifyIcon.Click += (s, e) =>
-            {
-                var me = e as MouseEventArgs;
-                if (me != null && me.Button == MouseButtons.Left)
-                {
-                    ShowMainForm();
-                }
-            };
 
             this.WindowState = FormWindowState.Minimized;
             this.ShowInTaskbar = false;
@@ -180,6 +171,15 @@ namespace IchiaNetworkMonitor
         }
 
 
+        private void btnSettings_Click(object sender, EventArgs e)
+        {
+            using (var form = new ConfigForm())
+            {
+                form.ShowDialog(this);
+            }
+        }
+
+
         #region  狀態更新
 
 
@@ -207,22 +207,34 @@ namespace IchiaNetworkMonitor
             {
                 case NetworkStatus.Normal:
                     _notifyIcon.Icon = CreateColorIcon(status);
-                    _notifyIcon.Text = "网络正常";
-                    this.label_status.Text = "网络状态：正常";
+                    _notifyIcon.Text = "网络正常 / Network Normal";
+                    this.label_status.Text = "网络状态：正常 / Network: Normal";
                     this.label_status.ForeColor = Color.Green;
+
+                    // 確保表單未被銷毀
+                    if (this.IsHandleCreated && !this.IsDisposed)
+                    {
+                        this.Invoke(new Action(() =>
+                        {
+                            this.WindowState = FormWindowState.Minimized;
+                            this.Hide();
+                            LogHelper.Info("[UI] 网络正常，自動隱藏主介面。");
+                        }));
+                    }
+
                     break;
                 case NetworkStatus.Abnormal:
                     _notifyIcon.Icon = CreateColorIcon(status);
-                    _notifyIcon.Text = "网络异常";
-                    this.label_status.Text = "网络状态：异常";
+                    _notifyIcon.Text = "网络异常 / Network Abnormal";
+                    this.label_status.Text = "网络状态：异常 / Network: Abnormal";
                     this.label_status.ForeColor = Color.Red;
                     LogHelper.Warn("[UI] 檢測到網路異常，準備彈出介面。");
                     ShowMainForm();
                     break;
                 default:
                     _notifyIcon.Icon = CreateColorIcon(status);
-                    _notifyIcon.Text = "检查中...";
-                    this.label_status.Text = "网络状态：检查中...";
+                    _notifyIcon.Text = "检查中... / Checking...";
+                    this.label_status.Text = "网络状态：检查中... / Network: Checking...";
                     this.label_status.ForeColor = Color.Gray;
                     break;
             }
@@ -243,12 +255,12 @@ namespace IchiaNetworkMonitor
         {
             if (success)
             {
-                this.label_ntp_value.Text = "配置成功";
+                this.label_ntp_value.Text = "配置成功 / Configured";
                 this.label_ntp_value.ForeColor = Color.Green;
             }
             else
             {
-                this.label_ntp_value.Text = "配置失败 (需管理员权限)";
+                this.label_ntp_value.Text = "配置失败 (需管理员权限) / Failed (Admin required)";
                 this.label_ntp_value.ForeColor = Color.Red;
                 ShowMainForm();
             }

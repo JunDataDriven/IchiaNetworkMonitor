@@ -286,6 +286,9 @@
     <Compile Include="Jobs\CheckVersionJob.cs" />
     <Compile Include="Model\ConfigModel.cs" />
     <Compile Include="Model\Enums.cs" />
+    <Compile Include="ConfigForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
